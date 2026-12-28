@@ -87,6 +87,14 @@ jobs:
           # `rust:wasm:build:all` so a local build measures what publish ships. ~keep
           build-command: "CARGO_PROFILE_RELEASE_OPT_LEVEL=z pnpm run build:all && node scripts/fix-wasi-imports.mjs"
 
+      - name: Verify the bundled English model with fileless OCR
+        shell: bash
+        run: >-
+          node scripts/ci/smoke_test_wasm_package_ocr.mjs
+          crates/xberg-wasm/pkg/web
+          fixtures/images/test_hello_world.png
+          "$RUNNER_TEMP/wasm-package-report.json"
+
       - name: Enforce WASM CDN size budget (jsDelivr limits)
         working-directory: crates/xberg-wasm
         shell: bash
